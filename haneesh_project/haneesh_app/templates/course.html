@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course</title>
+</head>
+<body>
+
+<h1>Student Courses</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+</form>
+
+<table border="2" width="70%">
+  <thead>
+    <tr>
+      <th>Stud_name</th>
+      <th>Date_of_join</th>
+      <th>Fees</th>
+      <th>Course_name</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in course_data %}
+    <tr>
+      <td>{{ i.stud_name }}</td>
+      <td>{{ i.date_of_join }}</td>
+      <td>{{ i.fees }}</td>
+      <td>{{ i.course_name }}</td>
+      <td><a href="{% url 'course_edit' i.id %}">Edit</a></td>
+      <td><a href="{% url 'course_delete' i.id %}">Delete</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">No course available.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</body>
+</html>
